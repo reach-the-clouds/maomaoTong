@@ -27,7 +27,12 @@ jobs:
       - name: 构建 Windows 安装包（WebView2 内嵌，离线免下载）
         run: wails build -clean -nsis -webview2 embed
       - name: 统一安装包文件名（与本地分发名一致）
-        run: Copy-Item build/bin/MaoMaoTong-amd64-installer.exe build/bin/MaoMaoTong-Windows-Setup.exe -Force
+        run: |
+          Get-ChildItem build/bin -Recurse | Select-Object FullName
+          $installer = Get-ChildItem build/bin -Filter "*installer.exe" | Select-Object -First 1
+          if (-not $installer) { throw "未找到 NSIS 安装包: $(Get-ChildItem build/bin -Recurse)" }
+          Copy-Item $installer.FullName build/bin/MaoMaoTong-Windows-Setup.exe -Force
+          Get-ChildItem build/bin | Select-Object Name,Length
       - name: 上传 Windows 产物
         uses: actions/upload-artifact@v4
         with:
@@ -85,9 +90,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config \
-            libwebkit2gtk-4.1-dev libgtk-3-dev libglib2.0-dev dpkg-dev || \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libglib2.0-dev \
+            libayatana-appindicator3-dev dpkg-dev || \
           sudo apt-get install -y build-essential pkg-config \
-            libwebkit2gtk-4.0-dev libgtk-3-dev libglib2.0-dev dpkg-dev
+            libwebkit2gtk-4.0-dev libgtk-3-dev libglib2.0-dev \
+            libayatana-appindicator3-dev dpkg-dev
+          pkg-config --modversion webkit2gtk-4.1 2>/dev/null || pkg-config --modversion webkit2gtk-4.0
+          pkg-config --modversion ayatana-appindicator3-0.1
           go install github.com/wailsapp/wails/v2/cmd/wails@latest
           echo "$HOME/go/bin" >> $GITHUB_PATH
       - name: 构建麒麟/Linux arm64 .deb 与免安装包

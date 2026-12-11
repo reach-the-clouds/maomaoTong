@@ -1,0 +1,10 @@
+Package: maomaotong
+Version: 0.2.0
+Section: net
+Priority: optional
+Architecture: amd64
+Depends: libwebkit2gtk-4.0-0, libgtk-3-0, libglib2.0-0, libc6
+Maintainer: MaoMaoTong <dev@local>
+Description: MaoMaoTong 公司局域网聊天文件互传
+ 无服务器、点对点局域网聊天与文件传输软件，仿微信三栏界面。
+ 每台电脑一个本地 SQLite 数据库，UDP 广播发现 + TLS 直连。

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "MaoMaoTong",
+  "outputfilename": "maomaotong",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {"name": "MaoMaoTong", "email": "dev@local"},
+  "info": {"productName": "MaoMaoTong", "productVersion": "0.2.0", "comments": "公司局域网聊天文件传输"}
+}

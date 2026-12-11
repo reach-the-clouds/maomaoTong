@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MaoMaoTong
+Name[zh_CN]=MaoMaoTong 局域网互传
+Comment=公司局域网聊天与文件传输
+Comment[zh_CN]=公司局域网聊天与文件传输
+Exec=/usr/bin/maomaotong %U
+Icon=maomaotong
+Terminal=false
+Categories=Network;Chat;GTK;
+StartupWMClass=maomaotong
